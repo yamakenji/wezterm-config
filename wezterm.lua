@@ -19,7 +19,8 @@ config.automatically_reload_config = true
 -- =============================================================================
 
 -- カラーテーマ
-config.color_scheme = "Zenburn"
+-- config.color_scheme = "Zenburn"
+config.color_scheme = 'Nord (Gogh)'
 
 -- フォント
 -- HackGen Console NF（Nerd Fonts 対応版）を優先。
@@ -27,9 +28,9 @@ config.color_scheme = "Zenburn"
 -- などのプロンプトカスタマイズを使う場合も安心。
 -- ダウンロード: https://github.com/yuru7/HackGen/releases
 config.font = wezterm.font_with_fallback({
---  "HackGen Console NF",
-  "HackGen Console",
-  "HackGen",
+  "HackGen Console NF",
+--  "HackGen Console",
+--  "HackGen",
 })
 config.font_size = 13.0
 
@@ -87,11 +88,15 @@ config.launch_menu = {
     args  = { "pwsh.exe", "-NoLogo" },
   },
   {
+    label = 'Ubuntu-26.04 (WSL)',
+    args = { 'wsl.exe', '-d', 'Ubuntu-26.04', "--cd", "~" },
+  },
+  {
     label = "Command Prompt",
     args  = { "cmd.exe" },
   },
   {
-    label = "WSL2 (Ubuntu)",
+    label = "WSL2 (Ubuntu24.04)",
     args  = { "wsl.exe", "--distribution", "Ubuntu", "--cd", "~" },
   },
   {
