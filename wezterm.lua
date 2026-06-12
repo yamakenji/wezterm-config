@@ -89,7 +89,7 @@ config.launch_menu = {
   },
   {
     label = 'Ubuntu-26.04 (WSL)',
-    args = { 'wsl.exe', '-d', 'Ubuntu-26.04', "--cd", "~" },
+    args = { "wsl.exe", "-d", "Ubuntu-26.04", "--cd", "~" },
   },
   {
     label = "Command Prompt",
@@ -249,6 +249,20 @@ config.keys = {
     key    = "z",
     mods   = "CTRL|SHIFT",
     action = wezterm.action.TogglePaneZoomState,
+  },
+
+  -- Ctrl+Shift+G で「左:WSL / 右:PowerShell」レイアウトを作成
+  {
+    key  = "g",
+    mods = "CTRL|SHIFT",
+    action = wezterm.action_callback(function(window, pane)
+      -- 現在のペイン（PowerShell）を右に残し、左にWSLを開く
+      pane:split({
+        direction = "Left",
+        size      = 0.5,
+        args      = { "wsl.exe", "-d", "Ubuntu-26.04", "--cd", "~" },
+      })
+    end),
   },
 
   -- ---------------------------------------------------------------------------
